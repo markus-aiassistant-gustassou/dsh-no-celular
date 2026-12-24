@@ -53,7 +53,7 @@ bridge_download() {
   cfg="$(make_curl_cfg)"
   hdr="$SYNC_CFG_DIR/headers.$$"
   out="$INCOMING"
-  if curl -fsS --max-time 300 --config "$cfg" -D "$hdr" "$PC_URL/api/perfil-sync/export/latest" -o "$out"; then
+  if curl -fsS --connect-timeout 10 --max-time 300 --config "$cfg" -D "$hdr" "$PC_URL/api/perfil-sync/export/latest" -o "$out"; then
     expected="$(awk 'tolower($1)=="x-perfil-sync-sha256:"{print $2}' "$hdr" 2>/dev/null | tr -d '\r' | tail -1)"
     actual="$(sha256sum "$out" 2>/dev/null | awk '{print $1}')"
     rm -f "$cfg" "$hdr"
@@ -140,7 +140,7 @@ send_phone() {
     local cfg cfgfile sha
     cfg="$(make_curl_cfg)"
     sha="$(sha256sum "$OUTGOING" 2>/dev/null | awk '{print $1}')"
-    if curl -fsS --max-time 300 --config "$cfg" \
+    if curl -fsS --connect-timeout 10 --max-time 300 --config "$cfg" \
       -H 'Content-Type: application/gzip' \
       -H "X-Perfil-Sync-Sha256: $sha" \
       --data-binary "@$OUTGOING" \
