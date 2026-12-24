@@ -68,23 +68,32 @@ do F-Droid.
   notificação dele. Se o Android encerrar o Termux, rode `~/bin/dsh-celular`
   de novo.
 
-## Copiar o perfil do computador
+## Sincronizar o perfil com o computador
 
 O perfil do computador (plugins, skills, ajustes, aprendizados e chaves dos
-provedores) pode ser aplicado ao DSH do celular com um arquivo `.tar.gz`
-privado, entregue à parte e fora deste repositório. Depois de baixar o arquivo
-para o celular:
+provedores) chega ao DSH do celular por um pacote `.tar.gz` privado, guardado
+à parte e fora deste repositório. O comando principal fica em
+`~/bin/dsh-sincronizar` (e também em `dsh-sincronizar` no PATH do Termux):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/markus-aiassistant-gustassou/dsh-no-celular/main/aplicar-perfil.sh -o ~/aplicar-perfil.sh
-bash ~/aplicar-perfil.sh ~/storage/downloads/DSH/dsh-perfil-pc-para-xiaomi.tar.gz
+~/bin/dsh-sincronizar              # procura o pacote mais novo e aplica
+~/bin/dsh-sincronizar aplicar ARQUIVO.tar.gz
+~/bin/dsh-sincronizar enviar       # gera o pacote das mudanças do celular
+~/bin/dsh-sincronizar status       # mostra a última revisão e o estado
 ```
 
-O script para o DSH, guarda um backup do perfil atual em
-`/root/backups/antes-do-perfil-pc-<data>.tar.gz` dentro do Debian e aplica o
-perfil. As mesmas pastas de plugins e skills do computador são recriadas no
-Debian do celular; as conversas antigas e os controles do Windows não são
-levados.
+O comando interrompe o DSH, guarda um backup do perfil atual, confere o pacote,
+aplica só o perfil e reinicia o DSH no fim. Quando a ponte local do
+computador está configurada em `~/.dsh-sync/bridge.env` (arquivo privado,
+modo 600 e fora deste repositório), o `dsh-sincronizar` baixa o pacote mais
+novo e envia o pacote do celular pela própria rede Tailscale, sem precisar
+passar arquivo pelo chat. Sem a ponte, ele procura o arquivo em
+`~/storage/downloads/DSH` e salva os envios em
+`~/storage/downloads/DSH/dsh-perfil-celular-para-pc.tar.gz`.
+
+O script antigo `aplicar-perfil.sh` continua no repositório só para
+compatibilidade com pacotes antigos. As conversas, anexos, sessões e os
+controles do Windows não são copiados.
 
 ## O que fica diferente do computador
 
@@ -107,7 +116,8 @@ levados.
 | `dsh-local-proxy.js` | Proxy local em `127.0.0.1:3080` que cuida da sessão e do cross-site |
 | `dsh-celular-run.sh` | Sobe o DSH em 3079, espera o token e inicia o proxy |
 | `dsh-celular` | Atalho do Termux para iniciar, abrir o navegador ou parar |
-| `aplicar-perfil.sh` | Aplica no Debian um arquivo de perfil vindo do computador, com backup antes |
+| `sincronizar-perfil.sh` | Comando `dsh-sincronizar`: aplica, envia e consulta o estado do perfil |
+| `aplicar-perfil.sh` | Compatibilidade com pacotes antigos, com backup antes |
 
 ## Problemas comuns
 

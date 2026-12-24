@@ -10,14 +10,16 @@ pkg install -y proot-distro curl
 
 echo "== 2/4: baixando os arquivos do DSH para o celular =="
 mkdir -p "$WORK" "$HOME/bin"
-for item in dsh-celular dsh-celular-run.sh dsh-local-proxy.js instalar-debian.sh; do
+for item in dsh-celular dsh-celular-run.sh dsh-local-proxy.js instalar-debian.sh sincronizar-perfil.sh; do
   curl -fsSL "$BASE_URL/$item" -o "$WORK/$item"
 done
 cp "$WORK/dsh-celular" "$HOME/bin/dsh-celular"
+cp "$WORK/sincronizar-perfil.sh" "$HOME/bin/dsh-sincronizar"
 cp "$WORK/dsh-celular-run.sh" "$HOME/dsh-celular-run.sh"
 cp "$WORK/dsh-local-proxy.js" "$HOME/dsh-local-proxy.js"
 cp "$WORK/instalar-debian.sh" "$HOME/instalar-debian.sh"
-chmod +x "$HOME/bin/dsh-celular" "$HOME/dsh-celular-run.sh"
+chmod +x "$HOME/bin/dsh-celular" "$HOME/bin/dsh-sincronizar" "$HOME/dsh-celular-run.sh"
+ln -sfn "$HOME/bin/dsh-sincronizar" "$PREFIX/bin/dsh-sincronizar"
 
 echo "== 3/4: instalando o Debian dentro do Termux =="
 if [ -d "$PREFIX/var/lib/proot-distro/containers/debian/rootfs" ]; then
