@@ -103,12 +103,12 @@ fi
 node "$WORK/root/.dsh-sync/tool/sync-engine.mjs" apply-phone --archive-root "$WORK/root" --config "$WORK/root/.dsh-sync/sync-config.json" | grep -v '^{'
 '; then
     rm -f "$INCOMING"
-    case "$src" in
-      "$HOME/storage/downloads/"*)
-        rm -f "$src"
-        echo "Arquivo baixado removido do Downloads."
-        ;;
-    esac
+    if [ -d "$HOME/storage/downloads/DSH" ]; then
+      find -L "$HOME/storage/downloads/DSH" -maxdepth 1 -type f \
+        \( -name 'dsh-perfil-pc-para-celular*.tar.gz' -o -name 'dsh-perfil-pc-para-xiaomi*.tar.gz' \) \
+        -delete 2>/dev/null || true
+      echo "Pacotes baixados removidos do Downloads."
+    fi
     echo "== DSH atualizado; reiniciando =="
     if [ -x "$HOME/bin/dsh-celular" ]; then "$HOME/bin/dsh-celular"; fi
     return 0
@@ -181,11 +181,14 @@ COMMAND="${1:-}"
 shift || true
 case "$COMMAND" in
   "")
-    ARCHIVE="$(find_download_archive)"
-    if [ -z "${ARCHIVE:-}" ]; then
+    ARCHIVE=""
+    if [ -f "$SYNC_CFG" ]; then
       if bridge_download; then
         ARCHIVE="$INCOMING"
       fi
+    fi
+    if [ -z "${ARCHIVE:-}" ]; then
+      ARCHIVE="$(find_download_archive)"
     fi
     if [ -z "${ARCHIVE:-}" ] || [ ! -f "$ARCHIVE" ]; then
       echo "Não encontrei pacote em ~/storage/downloads/DSH nem na ponte do PC." >&2
