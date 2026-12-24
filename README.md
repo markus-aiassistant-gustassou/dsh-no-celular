@@ -27,6 +27,7 @@ do F-Droid.
 - Internet para a instalação e para falar com o provedor de modelo.
 - Termux instalado a partir do F-Droid ou do GitHub. Não use o Termux antigo
   da Play Store.
+- Não é preciso instalar o Termux:API.
 - Mais ou menos 1,5 GB de espaço livre.
 - Não precisa de root.
 
@@ -52,7 +53,9 @@ do F-Droid.
    ```
 
    O navegador abre `http://127.0.0.1:3080`. Na primeira vez, o DSH pede para
-   entrar na conta DeepSeek ou adicionar uma chave de API.
+   entrar na conta DeepSeek ou adicionar uma chave de API. Em **Faça login**, o
+   DSH abre outra aba do navegador para você entrar na sua conta DeepSeek; em
+   **Adicionar chave API**, você escolhe o provedor e cola a chave.
 
 ## Uso diário
 
