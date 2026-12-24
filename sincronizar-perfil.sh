@@ -100,9 +100,15 @@ if [ ! -f "$WORK/root/.dsh-sync/tool/sync-engine.mjs" ]; then
   echo "pacote sem motor de sincronização" >&2
   exit 1
 fi
-node "$WORK/root/.dsh-sync/tool/sync-engine.mjs" apply-phone --archive-root "$WORK/root" --config "$WORK/root/.dsh-sync/sync-config.json"
+node "$WORK/root/.dsh-sync/tool/sync-engine.mjs" apply-phone --archive-root "$WORK/root" --config "$WORK/root/.dsh-sync/sync-config.json" | grep -v '^{'
 '; then
     rm -f "$INCOMING"
+    case "$src" in
+      "$HOME/storage/downloads/"*)
+        rm -f "$src"
+        echo "Arquivo baixado removido do Downloads."
+        ;;
+    esac
     echo "== DSH atualizado; reiniciando =="
     if [ -x "$HOME/bin/dsh-celular" ]; then "$HOME/bin/dsh-celular"; fi
     return 0
@@ -117,7 +123,7 @@ send_phone() {
     "$HOME/bin/dsh-celular" parar || true
   fi
   echo "== Gerando o pacote do celular =="
-  if ! proot-distro login debian -- bash -lc 'node /root/.dsh-sync/sync-engine.mjs export-phone --out /data/data/com.termux/files/home/dsh-perfil-celular-para-pc.tar.gz'; then
+  if ! proot-distro login debian -- bash -lc 'set -o pipefail; node /root/.dsh-sync/sync-engine.mjs export-phone --out /data/data/com.termux/files/home/dsh-perfil-celular-para-pc.tar.gz | grep -v "^{"'; then
     echo "Falhou ao gerar o pacote do celular; o DSH não foi alterado." >&2
     if [ -x "$HOME/bin/dsh-celular" ]; then "$HOME/bin/dsh-celular"; fi
     return 1
