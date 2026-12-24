@@ -68,10 +68,27 @@ do F-Droid.
   notificação dele. Se o Android encerrar o Termux, rode `~/bin/dsh-celular`
   de novo.
 
+## Copiar o perfil do computador
+
+O perfil do computador (plugins, skills, ajustes, aprendizados e chaves dos
+provedores) pode ser aplicado ao DSH do celular com um arquivo `.tar.gz`
+privado, entregue à parte e fora deste repositório. Depois de baixar o arquivo
+para o celular:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/markus-aiassistant-gustassou/dsh-no-celular/main/aplicar-perfil.sh -o ~/aplicar-perfil.sh
+bash ~/aplicar-perfil.sh ~/storage/downloads/DSH/dsh-perfil-pc-para-xiaomi.tar.gz
+```
+
+O script para o DSH, guarda um backup do perfil atual em
+`/root/backups/antes-do-perfil-pc-<data>.tar.gz` dentro do Debian e aplica o
+perfil. As mesmas pastas de plugins e skills do computador são recriadas no
+Debian do celular; as conversas antigas e os controles do Windows não são
+levados.
+
 ## O que fica diferente do computador
 
-- O DSH do celular é uma instalação nova: não traz os plugins, skills nem as
-  conversas do computador.
+- As conversas antigas não são copiadas.
 - O perfil, as sessões e os trabalhos ficam dentro do Debian instalado no
   Termux, na pasta `/root` do Debian. Para trabalhar com arquivos do celular,
   será preciso expor a pasta compartilhada numa etapa posterior.
@@ -90,6 +107,7 @@ do F-Droid.
 | `dsh-local-proxy.js` | Proxy local em `127.0.0.1:3080` que cuida da sessão e do cross-site |
 | `dsh-celular-run.sh` | Sobe o DSH em 3079, espera o token e inicia o proxy |
 | `dsh-celular` | Atalho do Termux para iniciar, abrir o navegador ou parar |
+| `aplicar-perfil.sh` | Aplica no Debian um arquivo de perfil vindo do computador, com backup antes |
 
 ## Problemas comuns
 
