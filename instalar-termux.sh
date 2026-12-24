@@ -20,7 +20,7 @@ cp "$WORK/instalar-debian.sh" "$HOME/instalar-debian.sh"
 chmod +x "$HOME/bin/dsh-celular" "$HOME/dsh-celular-run.sh"
 
 echo "== 3/4: instalando o Debian dentro do Termux =="
-if [ -d "$PREFIX/var/lib/proot-distro/installed-rootfs/debian" ]; then
+if [ -d "$PREFIX/var/lib/proot-distro/containers/debian/rootfs" ]; then
   echo "Debian já está instalado."
 else
   proot-distro install debian
